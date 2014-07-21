@@ -1,25 +1,18 @@
-<h1><IMG SRC="https://www.google.com/search?q=domino&newwindow=1&source=lnms&tbm=isch&sa=X&ei=KGzMU67vE6G9ygPS6oDYAw&ved=0CAcQ_AUoAg&biw=1600&bih=763#facrc=_&imgdii=_&imgrc=NKBTFDUWzned1M%253A%3BvwllDqc2pDTYBM%3Bhttp%253A%252F%252Fzoomwalls.com%252Fwp-content%252Fuploads%252Fdomino-pieces-hd-wallpaper.jpg%3Bhttp%253A%252F%252Fzoomwalls.com%252Fdomino-pieces-hd-wallpaper%252F%3B1680%3B1050" width="350" height="100" >
-
-
+<h1><IMG SRC="http://e.hiphotos.baidu.com/image/pic/item/f31fbe096b63f6241715c5c88544ebf81b4ca3b5.jpg" width="350" height="100" >
 </h1>
 
 h2. Overview
 <P>
-content
+Stateless Update Concurrency Control (SUCC) is a distributed transaction control model. SUCC 1) largely removes the conflict detection; 2) does not require rollback; 3) assists the failed commit/forward to finish. These features make SUCC support high concurrency and low delay. Meanwhile, we present P4B abnormal, a new abnormal in Snapshot Isolation (SI). SUCC prevents not only all the abnormal of SI, also P4B abnormal.
+
+Domino is a transaction engine implementing SUCC on the top of HBase. Domino obtains amelioration on the system architecture with the benefit of the HBase Coprocessor. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array. Compared with the typical HBased method, our scheme achieves 700%
+increase in throughput on average. Domino is open source under GPL license. 
 <P>
 
 h2. News
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-content
-<P>
-
-h2. Introduction
-
-content
-eg:<IMG SRC="http://www.tbdata.org/wp-content/uploads/2011/01/Image.png"><P>
-
-<P>
+Domino v0.1 is released! (06/25/2014)
 
 <H2>Papers</H2>
 
@@ -31,6 +24,8 @@ eg:<IMG SRC="http://img4.ph.126.net/KJ_dfR37mayik7r_moSeow==/616430199013915204.
 
 <H2>People</H2>
 
-content
+"Tieying Zhang":www.cool-fish.org/~zhang
+Zhen Zhao
+Xiaobo Hao
 
 Welcome you to join.
