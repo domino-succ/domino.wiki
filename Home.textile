@@ -16,15 +16,13 @@ Domino v0.1 is released! (06/25/2014)
 
 <H2>Papers</H2>
 
-content
-eg:
 "download our papers":http://www.ict.ac.cn/
-eg:<IMG SRC="http://img4.ph.126.net/KJ_dfR37mayik7r_moSeow==/616430199013915204.jpg">
+<IMG SRC="http://g.hiphotos.baidu.com/image/pic/item/cefc1e178a82b9010c2f4df8718da9773812ef7f.jpg">
 <P>
 
 <H2>People</H2>
 
-"Tieying Zhang":www.cool-fish.org/~zhang
+"Tieying Zhang":http://www.cool-fish.org/~zhang
 Zhen Zhao
 Xiaobo Hao
 
