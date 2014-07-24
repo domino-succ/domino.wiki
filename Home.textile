@@ -1,6 +1,11 @@
 <h1><IMG SRC="http://e.hiphotos.baidu.com/image/pic/item/f31fbe096b63f6241715c5c88544ebf81b4ca3b5.jpg" width="350" height="100" >
 </h1>
 
+h2. News
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Domino v0.1 is released! (06/25/2014)
+
 h2. Overview
 <P>
 Stateless Update Concurrency Control (SUCC) is a distributed transaction control model. SUCC 1) largely removes the conflict detection; 2) does not require rollback; 3) assists the failed commit/forward to finish. These features make SUCC support high concurrency and low delay. Meanwhile, we present P4B abnormal, a new abnormal in Snapshot Isolation (SI). SUCC prevents not only all the abnormal of SI, also P4B abnormal.
@@ -9,10 +14,17 @@ Domino is a transaction engine implementing SUCC on the top of HBase. Domino obt
 increase in throughput on average. Domino is open source under GPL license. 
 <P>
 
-h2. News
+<H2>P4B Abnormal: Lost Commit</H2>
+Snapshot isolation model is able to prevent the following anomalies: P0/P1/P2/P3/P4/P4, and it can not prevent A5B. However, snapshot isolation brings another anomaly when it performs commit operation. We present this new anomaly as P4B, i.e., Lost Commit. 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Domino v0.1 is released! (06/25/2014)
+During the commit procedure of snapshot isolation, a transaction T firstly gets its commit id c. If there are no other transactions within T's start and commit updating data W that T
+also updates, T will then commit (W is a data set : W=x1,x2,...,xn). 
+
+If another transaction T' read x after T’s commit-timestamp c, an anomaly will happen as shown in the following table. 
+
+From the table, we can see that Tt reads diffrent values: x3[3] and x3[t], while the right result is that Tt should read the same value of x3, e.g., x3[3]. This anomaly seems like P2 (Non-repeatable). However, the two reads in P2 happened respectively before and after Tt’s commit operation, which is diffrent from this anomaly. In this anomaly described above, the inconsistent reads happened after Tt’s commit and the first read result is wrong (lost Tt’s commit). We define this anomaly as P4B-Lost Commit.
+
+P4B is because of the non-atomic commit procedure of snapshot isolation model. Snapshot isolation and other existing works do not present this anomaly, therefore most exist transaction engines based on snapshot isolation have this anomaly. For example, HAcid handles commit procedure completely in terms of snapshot isolation, and does not present and consider P4B anomaly; HBaseSI caches the read result on client to ensure consistency of multiple reads. An client of HBaseSI reads the first value as the cache result (x = x1), then it uses x1 as the value of x in the later reads. However, according to P4B, the first read value is wrong; Percolator uses lock blocking reads to prevent P4B, but it degrades performance.
 
 <H2>Papers</H2>
 
