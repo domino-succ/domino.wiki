@@ -22,7 +22,7 @@ also updates, T will then commit (W is a data set : W=x1,x2,...,xn).
 
 If another transaction T' read x after T’s commit-timestamp c, an anomaly will happen as shown in the following table. 
 
-<IMG SRC="http://a.hiphotos.baidu.com/image/pic/item/b64543a98226cffc1e26747cbb014a90f703eaf4.jpg" >
+<IMG SRC="http://h.hiphotos.baidu.com/image/pic/item/a50f4bfbfbedab64e4a6730ff536afc378311e2c.jpg" >
 
 
 From the table, we can see that Tt reads diffrent values: x3[3] and x3[t], while the right result is that Tt should read the same value of x3, e.g., x3[3]. This anomaly seems like P2 (Non-repeatable). However, the two reads in P2 happened respectively before and after Tt’s commit operation, which is diffrent from this anomaly. In this anomaly described above, the inconsistent reads happened after Tt’s commit and the first read result is wrong (lost Tt’s commit). We define this anomaly as P4B-Lost Commit.
