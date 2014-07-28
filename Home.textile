@@ -42,11 +42,17 @@ ra1(x[t] = Xt)wb(x[b] = Xb)c[b]ra2(x), where ra1, ra2 ∈ T[a], wb ∈ T[b]. c i
 4) P4 (Lost Update): 
 Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequences:
 
-<H2>Papers</H2>
-
-"download our papers":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103
+<H2>Evaluation</H2>
+The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment,
+which is nearly the same with the performance of oracle with its dedicated disk array.
 <IMG SRC="http://g.hiphotos.baidu.com/image/pic/item/cefc1e178a82b9010c2f4df8718da9773812ef7f.jpg">
 <P>
+
+For more evaluation results, please refer our papers.
+
+<H2>Papers</H2>
+
+"Download our papers":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103
 
 <H2>People</H2>
 
