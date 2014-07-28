@@ -61,7 +61,7 @@ For more evaluation results, please refer our papers.
 
 <H2>People</H2>
 
-"Tieying Zhang":http://www.cool-fish.org/~zhang
+"Tieying Zhang (zhangtiey@gmail.com)":http://www.cool-fish.org/~zhang
 Zhen Zhao
 Xiaobo Hao
 
