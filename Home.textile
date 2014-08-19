@@ -4,7 +4,7 @@
 h2. News
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Domino v0.1 is released! (06/25/2014)
+<B>Domino v0.1 is "released":https://github.com/domino-succ/domino!</B> (06/25/2014)
 
 h2. Overview
 <P>
