@@ -69,4 +69,4 @@ For more evaluation results, please refer our papers.
 Zhen Zhao
 Xiaobo Hao
 
-Welcome you to join [[Domino project]].
+Welcome you to join [[Domino]].
