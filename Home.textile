@@ -21,7 +21,7 @@ Domino is a transaction engine implementing SUCC. Domino obtains amelioration on
 Snapshot isolation model is able to prevent the following anomalies: P0/P1/P2/P3/P4/P4, and it can not prevent A5B. However, snapshot isolation brings another anomaly when it performs commit operation. We present this new anomaly as P4B, i.e., Lost Commit. 
 
 During the commit procedure of snapshot isolation, a transaction T firstly gets its commit id c. If there are no other transactions within T's start and commit updating data W that T
-also updates, T will then commit (W is a data set : W=x1,x2,...,xn). 
+also updates, T will then commit (W is a data set : W=x<sub>1</sub>,x<sub>2</sub>,...,x<sub>n</sub>).
 
 If another transaction T' read x after T’s commit-timestamp c, an anomaly will happen as shown in the following table. 
 
