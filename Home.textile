@@ -41,17 +41,19 @@ Stateless-Update is a kind of insert operation which inserts new data regardless
 
 <H2>Proof</H2>
 We prove the correctness of SUCC through analyzing the anomaly prevent.
-# P0 (Dirty Write): 
-   Suppose T[a] and T[b] are two concurrent transactions, ωa(x[a] = Xa) ∈ T[a], and ωb(x[b] =Xb) ∈ T[b]. Before the startup of T[a] and T[b], x[t] = X0 and x.version[c0] = t. After the complement of ωa and ωb, any rollbacks of T[a] and T[b] will not bring P0 anomaly. Because:
+# <B>P0 (Dirty Write)</B>. Suppose T[a] and T[b] are two concurrent transactions, ωa(x[a] = Xa) ∈ T[a], and ωb(x[b] =Xb) ∈ T[b]. Before the startup of T[a] and T[b], x[t] = X0 and x.version[c0] = t. After the complement of ωa and ωb, any rollbacks of T[a] and T[b] will not bring P0 anomaly. Because:
 If the execution sequence is c[a]a[b] or a[b]c[a], suppose the commit id of T[a] is ca, then x.version[ca] = a and x[a] = Xa. Meanwhile, x.status[b] is removed by HANDLE STATUS(x). So the final value of x is Xa; In the same way, if the execution sequence is c[a]a[b] or a[b]c[a], the final value of x is Xb. If the execution sequence is a[a]a[b] or a[b]a[a], then x.status[a] and x.status[b] are both remove by HANDLE STATUS(x), and final value of x is still X0. The above scenarios only exist for stateless updates (ω(x)). Any stateful updates (φ(x)) is protected by the conflict detection of SUCC, so it is impossible that φ(x) and ω(x) can execute and commit concurrently. Therefore, P0 is prevented.
-# P1 (Dirty Read): 
-   Suppose T[a] and T[b] are two concurrent transactions, wa(x[a] = Xa) ∈ T[a], rb(x) ∈ T[b], and wa is executed before rb. Then before T[a] commits or rollbacks, T[b] is not able to read Xa. Because before T[a]’s commit, x.version does not point to x[a]. And during the execution of T[a], metaa.status = ACTIV E, so x.status[a] is also skipped by T[b]. Therefore, P1 is prevented.
-# P2 (Non-repeatable Read) and P3 (Phantom Read):
-   Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequence:<br>
+# <B>P1 (Dirty Read)</B>. Suppose T[a] and T[b] are two concurrent transactions, wa(x[a] = Xa) ∈ T[a], rb(x) ∈ T[b], and wa is executed before rb. Then before T[a] commits or rollbacks, T[b] is not able to read Xa. Because before T[a]’s commit, x.version does not point to x[a]. And during the execution of T[a], metaa.status = ACTIV E, so x.status[a] is also skipped by T[b]. Therefore, P1 is prevented.
+# <B>P2 (Non-repeatable Read)</B> and <B>P3 (Phantom Read)</B>. Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequence:<br>
 ra1(x[t] = Xt)wb(x[b] = Xb)c[b]ra2(x), where ra_1, ra2 ∈ T[a], wb ∈ T[b]. c is T[b]’s commit id.<br>
 According to GET T ID() and the above execute sequence, we have c > a. When r2 is executed, x.version[c] = b, and x.version /∈ V = x.version[i] | i = 1, 2, 3 . . . , i < a. So, r2 is not able to get Xb updated by T[b]. Therefore, P2 is prevented by SUCC. Similarly, after T[b] performs wb(y[b] = Yb) to write a new item Y , ra2(Q) is not able to reach Y , because T[b]’s commit id c > a. Here, Q is query which can locate Y . Therefore, SUCC is able to prevent P3.
-# P4 (Lost Update): 
-Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequences:
+# <B>P4 (Lost Update)</B>. Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequences:<BR>
+<B>sequence 1</B>:ra(x) rb(x) wa(x)wb(x)，where ra, wa∈ T[a]，rb, wb∈ T[b]<BR>
+If wa and wb are both stateful updates, wb will detect x.sataus[a] and then T[b] rollbacks, which prevents P4. If one of wa and wb is stateless update, wb will also cause T[B] rollback. Because we do not know the commit sequence of T[a] and T[b], conflict may happen.
+<B>sequence 2</B>:ra(x) rb(x) wa(x) c[a] wb(x)，where ra, wa∈ T[a]，rb, wb∈ T[b]<BR>
+If wb is stateful update, whether wa is stateful or stateless, T[b] will rollback. Because stateful update will commit later, which prevents P4. If wb is stateless update and wa is stateful update, because the commit point of T[b] is later than that of T[a], T[b]'s commit will not conflict with T[a]. Therefore, P4 will not happen.
+
+
 
 <H2>Evaluation</H2>
 The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
