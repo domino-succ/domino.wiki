@@ -1,4 +1,4 @@
-<h1><IMG SRC="http://e.hiphotos.baidu.com/image/pic/item/f31fbe096b63f6241715c5c88544ebf81b4ca3b5.jpg" width="350" height="100" >
+<h1><IMG SRC="http://b.hiphotos.bdimg.com/album/s%3D1400%3Bq%3D90/sign=09216e3f4234970a4373142ba5faeab9/3c6d55fbb2fb4316ccd0dc6a23a4462308f7d3d7.jpg" width="550" height="150" >
 </h1>
 
 h2. News
