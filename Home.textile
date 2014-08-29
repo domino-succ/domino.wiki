@@ -59,7 +59,7 @@ If wb is stateful update, whether wa is stateful or stateless, T[b] will rollbac
 Domino consists of four components, DETS, TME, DTO and Domino Client. DETS (Domino Endpoint Transaction System) runs on HBase RegionServer with Coprocessor. Therefore, the scalability of DETS is as strong as HBase. The routing protocol is based on the RowKey, which highly saves the maintenance costs. Meanwhile, the routing protocol reduces the most communication between client and server, highly improving the system performance. 
 Domino also uses Coprocessor Framework to implement DTO (Domino Timestamp Oracle) and TME (Transaction Metadata Endpoint). DTO is responsible for generating increasing transaction id and TME manages the metadata for Domino. Domino client includes HBaseClient and provides APIs for the user.
 
-<H2>APIs</H2>
+<H2>Interface (APIs)</H2>
 
 <H3>Initiate Client</H3>
 * <i>public Domino(String zookeeperAddress) throws IOException;</i>
@@ -110,6 +110,23 @@ This api uses HBase’s Scan as a parameter.
 </li>
 <br>
 </ol>
+
+<H2>Deployment</H2>
+It is very simple to deploy Domino in the real-world system. The prerequisite is that there should be an executable HBase cluster and the version of HBase should be higher than 0.94.
+
+Domino consist four library files (JARs) as follows:
+
+# domino-client-<VERSION>.jar, the client class library;
+# domino-common-<VERSION>.jar, Common class library;
+# domino-core-<VERSION>.jar, the core Endpoint class library；
+# domino-id-service-<VERSION>.jar, transaction ID service class library.
+
+<B>Server side deployment.</B>
+Before HBase’s startup, we should first put the above four library files (JARs) into HBase’s <lib dictionary>, and then startup HBase. Follow the above steps, the service of Domino is deployed successfully. 
+
+<B>Client use.</B>
+When using domino at client, we only need to include three jars, domino-client, domino-common and domino-id-service, into <Java Build Path>. 
+
 
 <H2>Evaluation</H2>
 The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
