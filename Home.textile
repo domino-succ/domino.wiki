@@ -59,6 +59,58 @@ If wb is stateful update, whether wa is stateful or stateless, T[b] will rollbac
 Domino consists of four components, DETS, TME, DTO and Domino Client. DETS (Domino Endpoint Transaction System) runs on HBase RegionServer with Coprocessor. Therefore, the scalability of DETS is as strong as HBase. The routing protocol is based on the RowKey, which highly saves the maintenance costs. Meanwhile, the routing protocol reduces the most communication between client and server, highly improving the system performance. 
 Domino also uses Coprocessor Framework to implement DTO (Domino Timestamp Oracle) and TME (Transaction Metadata Endpoint). DTO is responsible for generating increasing transaction id and TME manages the metadata for Domino. Domino client includes HBaseClient and provides APIs for the user.
 
+<H2>APIs</H2>
+
+<H3>Initiate Client</H3>
+<i>public Domino(String zookeeperAddress) throws IOException;</i>
+<i>public Domino(Configuration config) throws IOException;</i>
+
+<H3>DDL Handler</H3> The APIs is used to manage data table and start a transaction.
+<B>Create a Table</B>
+<i>public void createTable(HTableDescriptor table) throws IOException;</i>
+<i>public void createTable(HTableDescriptor table, byte[ ][ ] splitKeys) throws IOException;</i>
+<i>public void createTable(HTableDescriptor table, byte[ ] startKey, byte[] endKey, int numRegions) throws IOException;</i>
+<B>Delete a Table</B>
+<I>public void dropTable(byte[ ] name) throws IOException;</I>
+
+<B>Begin a transaction</B>
+<I>public Transaction startTransaction() throws IOException;</I>
+startTransaction() returns a handler <i>"Transaction"</i> to deal with the transaction.
+
+<H3>Transaction operators</H3>. Transaction’s commit, rollback, read and write are all provided by Class Transaction. 
+<ol>
+<li> <B>Read a record</B>.
+<I>public Result get(Get get, byte[ ] table) throws IOException;</I>
+This api uses HBase’s ‘Get’ as a parameter, and the result is returned in the format of HBase’s ‘Result’.
+</li>
+<br>
+<li> <B>Write a stateless record</B>.
+<I>public void put(Put put, byte[ ] table) throws IOException;</I>
+</li>
+<br>
+<li><B>Write a stateful record</B>.<br>
+<I>public void putStateful(Put put, byte[ ] table) throws IOException;</I>
+</li>
+<br>
+<li> <B>Delete a record</B>.<br>
+<I>public void delete(byte[ ] row, byte[ ] table) throws IOException;</I>
+</li>
+<br>
+<li> <B>Scan the given range data</B>.
+<I>public ResultScanner scan(Scan scan, byte[] table) throws IOException;</I>
+This api uses HBase’s Scan as a parameter.
+</li>
+<br>
+<li> <B>Commit a transaction</B>.
+<I>public void commit() throws IOException;</I>
+</li>
+<br>
+<li> <B>Rollback a transaction</B>.
+<I>public void rollback() throws IOException;</I>
+</li>
+<br>
+</ol>
+
 <H2>Evaluation</H2>
 The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
 <IMG SRC="http://g.hiphotos.baidu.com/image/pic/item/cefc1e178a82b9010c2f4df8718da9773812ef7f.jpg">
