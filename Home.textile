@@ -111,6 +111,9 @@ This api uses HBase’s Scan as a parameter.
 <br>
 </ol>
 
+***
+An example of how to use domino client can be found at "https://github.com/domino-succ/domino/blob/master/example.java.":https://github.com/domino-succ/domino/blob/master/example.java
+
 <H2>Deployment</H2>
 It is very simple to deploy Domino in the real-world system. The prerequisite is that there should be an executable HBase cluster and the version of HBase should be higher than 0.94.
 
@@ -125,7 +128,8 @@ Domino consist four library files (JARs) as follows:
 Before HBase’s startup, we should first put the above four library files (JARs) into HBase’s <lib dictionary>, and then startup HBase. Follow the above steps, the service of Domino is deployed successfully. 
 
 <B>Client use.</B>
-When using domino at client, we only need to include three jars, domino-client, domino-common and domino-id-service, into <Java Build Path>. 
+When using domino at client, we only need to include three jars, domino-client, domino-common and domino-id-service, into <Java Build Path>. The example how to use the client can be found at "https://github.com/domino-succ/domino/blob/master/example.java.":https://github.com/domino-succ/domino/blob/master/example.java
+
 
 
 <H2>Evaluation</H2>
