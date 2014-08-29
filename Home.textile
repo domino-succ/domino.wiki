@@ -53,7 +53,11 @@ If wa and wb are both stateful updates, wb will detect x.sataus[a] and then T[b]
 <B>sequence 2</B>:ra(x) rb(x) wa(x) c[a] wb(x)，where ra, wa∈ T[a]，rb, wb∈ T[b]<BR>
 If wb is stateful update, whether wa is stateful or stateless, T[b] will rollback. Because stateful update will commit later, which prevents P4. If wb is stateless update and wa is stateful update, because the commit point of T[b] is later than that of T[a], T[b]'s commit will not conflict with T[a]. Therefore, P4 will not happen.
 
+<H2>System Architecture</H2>
+<IMG SRC="http://g.hiphotos.bdimg.com/album/s%3D1400%3Bq%3D90/sign=63d157e652da81cb4ae687c96256eb67/14ce36d3d539b600f44cb0a5ea50352ac65cb726.jpg" >
 
+Domino consists of four components, DETS, TME, DTO and Domino Client. DETS (Domino Endpoint Transaction System) runs on HBase RegionServer with Coprocessor. Therefore, the scalability of DETS is as strong as HBase. The routing protocol is based on the RowKey, which highly saves the maintenance costs. Meanwhile, the routing protocol reduces the most communication between client and server, highly improving the system performance. 
+Domino also uses Coprocessor Framework to implement DTO (Domino Timestamp Oracle) and TME (Transaction Metadata Endpoint). DTO is responsible for generating increasing transaction id and TME manages the metadata for Domino. Domino client includes HBaseClient and provides APIs for the user.
 
 <H2>Evaluation</H2>
 The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
