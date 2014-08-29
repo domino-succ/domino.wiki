@@ -62,19 +62,19 @@ Domino also uses Coprocessor Framework to implement DTO (Domino Timestamp Oracle
 <H2>APIs</H2>
 
 <H3>Initiate Client</H3>
-<i>public Domino(String zookeeperAddress) throws IOException;</i>
-<i>public Domino(Configuration config) throws IOException;</i>
+* <i>public Domino(String zookeeperAddress) throws IOException;</i>
+* <i>public Domino(Configuration config) throws IOException;</i>
 
 <H3>DDL Handler</H3> The APIs is used to manage data table and start a transaction.
 <B>Create a Table</B>
-<i>public void createTable(HTableDescriptor table) throws IOException;</i>
-<i>public void createTable(HTableDescriptor table, byte[ ][ ] splitKeys) throws IOException;</i>
-<i>public void createTable(HTableDescriptor table, byte[ ] startKey, byte[] endKey, int numRegions) throws IOException;</i>
+* <i>public void createTable(HTableDescriptor table) throws IOException;</i>
+* <i>public void createTable(HTableDescriptor table, byte[ ][ ] splitKeys) throws IOException;</i>
+* <i>public void createTable(HTableDescriptor table, byte[ ] startKey, byte[] endKey, int numRegions) throws IOException;</i>
 <B>Delete a Table</B>
-<I>public void dropTable(byte[ ] name) throws IOException;</I>
+* <I>public void dropTable(byte[ ] name) throws IOException;</I>
 
 <B>Begin a transaction</B>
-<I>public Transaction startTransaction() throws IOException;</I>
+* <I>public Transaction startTransaction() throws IOException;</I>
 startTransaction() returns a handler <i>"Transaction"</i> to deal with the transaction.
 
 <H3>Transaction operators</H3>. Transaction’s commit, rollback, read and write are all provided by Class Transaction. 
