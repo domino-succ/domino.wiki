@@ -15,7 +15,7 @@ Domino is a transaction engine implementing "SUCC":http://yun.baidu.com/share/li
 
 These features make SUCC support high concurrency and low delay. Meanwhile, we present P4B abnormal, a new abnormal in Snapshot Isolation (SI). SUCC prevents not only all the abnormal of SI, also P4B abnormal.
 
-Domino is a transaction engine implementing SUCC. Domino obtains amelioration on the system architecture with the benefit of the HBase Coprocessor. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array. Compared with the typical HBased method, our scheme achieves 700% increase in throughput on average. Domino is open source under "GPL License":http://www.gnu.org/copyleft/gpl.html. 
+Domino is a transaction engine implementing SUCC. Domino ameliorates the system architecture with the benefit of the HBase Coprocessor. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array. Compared with the typical HBased method, our scheme achieves 700% increase in throughput on average. Domino is open source under "GPL License":http://www.gnu.org/copyleft/gpl.html. 
 
 <H2>P4B Anomaly: Lost Commit</H2>
 Snapshot isolation model is able to prevent the following anomalies: P0/P1/P2/P3/P4/P4. However, snapshot isolation brings another anomaly when it performs commit. We present this new anomaly as P4B, Lost Commit. 
