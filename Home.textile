@@ -127,7 +127,7 @@ Domino consist four library files (JARs) as follows:
 <B>Server side deployment.</B>
 Before HBase’s startup, we should first put the above four library files (JARs) into HBase’s <lib dictionary>, and then startup HBase. Follow the above steps, the service of Domino is deployed successfully. 
 
-<B>Client use.</B>
+<B>Client side.</B>
 When using domino at client, we only need to include three jars, domino-client, domino-common and domino-id-service, into <Java Build Path>. The example how to use the client can be found at "https://github.com/domino-succ/domino/blob/master/example.java.":https://github.com/domino-succ/domino/blob/master/example.java
 
 
