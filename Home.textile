@@ -9,9 +9,9 @@ h2. News
 h2. Overview
 <P>
 Domino is a transaction engine implementing "SUCC":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103 on the top of HBase. Stateless Update Concurrency Control (SUCC) is a distributed transaction control model. SUCC has the following  properties:
-# largely removes the conflict detection; 
+# largely removes the conflict; 
 # does not require rollback; 
-# assists the failed commit/forward to finish.
+# assists to rollback/forward.
 
 These features make SUCC support high concurrency and low delay. Meanwhile, we present P4B abnormal, a new abnormal in Snapshot Isolation (SI). SUCC prevents not only all the abnormal of SI, also P4B abnormal.
 
