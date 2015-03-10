@@ -8,12 +8,14 @@ h2. News
 
 h2. Overview
 <P>
-Domino is a transaction engine implementing "SUI":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103 on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control for bigdata transaction processing. SUCC has the following  properties:
+Domino is a transaction engine implementing "SUI":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103 on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control for bigdata transaction processing. 
+
+Domino has the following  properties:
 # low lock contention; 
 # one-phase commit; 
 # lightweight rollback and assistant commit.
 
-These features make Domino support high concurrency and low delay. Meanwhile, we present P4B abnormal, a new abnormal in Snapshot Isolation (SI). SUCC prevents not only all the abnormal of SI, also P4B abnormal.
+These features make Domino support high concurrency and low delay. Comprehensive experiments have been performed using TPC-C and YCSB benchmark. The results show that Domino supports high concurrency and low delay with linear scalability. Domino is currently being integrated into trafodion:https://wiki.trafodion.org/wiki/index.php/Main_Page by HP. 
 
 Domino is a transaction engine implementing SUCC. Domino ameliorates the system architecture with the benefit of the HBase Coprocessor. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Compared with the typical HBased method, our scheme achieves 700% increase in throughput on average. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0. 
 
