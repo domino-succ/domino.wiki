@@ -18,7 +18,7 @@ Domino has the following  properties:
 These features make Domino support high concurrency and low delay. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0 and is currently being integrated into "trafodion":https://wiki.trafodion.org/wiki/index.php/Main_Page by HP. 
 
 
-<H2>The model of Domino/SUCC</H2>
+<H2>System Model</H2>
 The motivation of our work is to reduce lock contention which is the fundamental cause of transaction dependency. Our primary idea is to save multiple snapshots for each data item in the data table when it is updated by new transactions. Every snapshot has two kinds of tags to support FULL-ACID properties. The first one is the “version” which indicates the available data. The second one is “status”. It is designed to show the data updated by which type of update operation. In our system, the update operations fall into two basic types:<B>Stateless-Update</B> and <B>Stateful-Update</B>. 
 
 Stateless-Update is a kind of insert operation which inserts new data regardless of the current data. Stateful-Update depends on the current data, such as B′ = B+1 where B′ is the new value and B is the current value. Besides, there is a meta table storing the status of the transactions. When a transaction commits, it sets its transaction id in the meta table. Unlike the previous methods, we find a new abnormal in snapshot isolation, then we present our scheme with the three advantages:
@@ -26,21 +26,7 @@ Stateless-Update is a kind of insert operation which inserts new data regardless
 * No rollback. When encountering failures, a transaction only needs to give up the rest operations and return a fail signal to the caller. Although the failed transaction does not finish, the “version” involved by the transaction has not been set yet. Therefore, the data already been updated by the failed transaction is invisible to the other transactions. Such dirty data can be moved by the “Data Cleaner” (we do not discuss the data cleaner in this paper). Rollback is a heavy-cost operation, which brings high IO and lock-contention in the traditional database systems. Our scheme decreases the cost of rollback.
 * Commit/forward assist. When committing a transaction T[a], we first set the meta table with T[a]’s commit id C_id_a. After that, the “version” in the data table is set with C_id_a. When a latter transaction T[b] arrives, if the “version” is NULL, T[b] will check the meta table. If C_id_a is already set, the transaction regards the data as valid, and set the “version” in the data table with C_id_a. That is, if the former transaction fail to complete the commit procedure, the latter transaction will help to finish it. We call this procedure Commit/forward assist. These features make our transaction scheme support high concurrency and low delay.
 
-<H2>Proof</H2>
-We prove the correctness of SUCC through analyzing the anomaly prevent.
-# <B>P0 (Dirty Write)</B>. Suppose T[a] and T[b] are two concurrent transactions, ωa(x[a] = Xa) ∈ T[a], and ωb(x[b] =Xb) ∈ T[b]. Before the startup of T[a] and T[b], x[t] = X0 and x.version[c0] = t. After the complement of ωa and ωb, any rollbacks of T[a] and T[b] will not bring P0 anomaly. Because:
-If the execution sequence is c[a]a[b] or a[b]c[a], suppose the commit id of T[a] is ca, then x.version[ca] = a and x[a] = Xa. Meanwhile, x.status[b] is removed by HANDLE\_STATUS(x). So the final value of x is Xa; In the same way, if the execution sequence is c[a]a[b] or a[b]c[a], the final value of x is Xb. If the execution sequence is a[a]a[b] or a[b]a[a], then x.status[a] and x.status[b] are both remove by HANDLE STATUS(x), and final value of x is still X0. The above scenarios only exist for stateless updates (ω(x)). Any stateful updates (φ(x)) is protected by the conflict detection of SUCC, so it is impossible that φ(x) and ω(x) can execute and commit concurrently. Therefore, P0 is prevented.
-# <B>P1 (Dirty Read)</B>. Suppose T[a] and T[b] are two concurrent transactions, wa(x[a] = Xa) ∈ T[a], rb(x) ∈ T[b], and wa is executed before rb. Then before T[a] commits or rollbacks, T[b] is not able to read Xa. Because before T[a]’s commit, x.version does not point to x[a]. And during the execution of T[a], metaa.status = ACTIV E, so x.status[a] is also skipped by T[b]. Therefore, P1 is prevented.
-# <B>P2 (Non-repeatable Read)</B> and <B>P3 (Phantom Read)</B>. Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequence:<br>
-ra1(x[t] = Xt)wb(x[b] = Xb)c[b]ra2(x), where ra_1, ra2 ∈ T[a], wb ∈ T[b]. c is T[b]’s commit id.<br>
-According to GET T ID() and the above execute sequence, we have c > a. When r2 is executed, x.version[c] = b, and x.version /∈ V = x.version[i] | i = 1, 2, 3 . . . , i < a. So, r2 is not able to get Xb updated by T[b]. Therefore, P2 is prevented by SUCC. Similarly, after T[b] performs wb(y[b] = Yb) to write a new item Y , ra2(Q) is not able to reach Y , because T[b]’s commit id c > a. Here, Q is query which can locate Y . Therefore, SUCC is able to prevent P3.
-# <B>P4 (Lost Update)</B>. Suppose T[a] and T[b] are two concurrent transactions, and they have the following reads and writes sequences:<BR>
-<B>sequence 1</B>:ra(x) rb(x) wa(x)wb(x)，where ra, wa∈ T[a]，rb, wb∈ T[b]<BR>
-If wa and wb are both stateful updates, wb will detect x.sataus[a] and then T[b] rollbacks, which prevents P4. If one of wa and wb is stateless update, wb will also cause T[B] rollback. Because we do not know the commit sequence of T[a] and T[b], conflict may happen.<BR>
-<B>sequence 2</B>:ra(x) rb(x) wa(x) c[a] wb(x)，where ra, wa∈ T[a]，rb, wb∈ T[b]<BR>
-If wb is stateful update, whether wa is stateful or stateless, T[b] will rollback. Because stateful update will commit later, which prevents P4. If wb is stateless update and wa is stateful update, because the commit point of T[b] is later than that of T[a], T[b]'s commit will not conflict with T[a]. Therefore, P4 will not happen.
-
-<H2>System Architecture</H2>
+<H2>System Implementation</H2>
 <IMG SRC="http://g.hiphotos.bdimg.com/album/s%3D1400%3Bq%3D90/sign=63d157e652da81cb4ae687c96256eb67/14ce36d3d539b600f44cb0a5ea50352ac65cb726.jpg" >
 
 Domino consists of four components, DETS, TME, DTO and Domino Client. DETS (Domino Endpoint Transaction System) runs on HBase RegionServer with Coprocessor. Therefore, the scalability of DETS is as strong as HBase. The routing protocol is based on the RowKey, which highly saves the maintenance costs. Meanwhile, the routing protocol reduces the most communication between client and server, highly improving the system performance. 
@@ -117,10 +103,11 @@ Before HBase’s startup, we should first put the above four library files (JARs
 <B>Client side.</B>
 When using domino at client, we only need to include three jars, domino-client, domino-common and domino-id-service, into <Java Build Path>. The example how to use the client can be found at "https://github.com/domino-succ/domino/blob/master/example.java.":https://github.com/domino-succ/domino/blob/master/example.java
 
-
+<H2>Anomalies Prevention</H2>
+Domino/SUI has the ability to prevent anomalies of P0/P1/P2/P3/P4/A5A, which is the high level isolation for the modern databases. We prove the correctness in our paper.
 
 <H2>Evaluation</H2>
-The TPC-C results shows that SUCC achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
+The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
 <IMG SRC="http://g.hiphotos.baidu.com/image/pic/item/cefc1e178a82b9010c2f4df8718da9773812ef7f.jpg">
 <P>
 
