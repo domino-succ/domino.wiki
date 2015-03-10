@@ -8,30 +8,15 @@ h2. News
 
 h2. Overview
 <P>
-Domino is a transaction engine implementing "SUI":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103 on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control for bigdata transaction processing. 
+Domino is a transaction engine implementing "SUI":http://yun.baidu.com/share/link?shareid=3162366764&uk=3826385103 on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control for bigdata transaction processing and has the ability to prevent the anomalies of P0/P1/P2/P3/P4/A5A. 
 
 Domino has the following  properties:
 # low lock contention; 
 # one-phase commit; 
 # lightweight rollback and assistant commit.
 
-These features make Domino support high concurrency and low delay. Comprehensive experiments have been performed using TPC-C and YCSB benchmark. The results show that Domino supports high concurrency and low delay with linear scalability. Domino is currently being integrated into trafodion:https://wiki.trafodion.org/wiki/index.php/Main_Page by HP. 
+These features make Domino support high concurrency and low delay. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0 and is currently being integrated into "trafodion":https://wiki.trafodion.org/wiki/index.php/Main_Page by HP. 
 
-Domino is a transaction engine implementing SUCC. Domino ameliorates the system architecture with the benefit of the HBase Coprocessor. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Compared with the typical HBased method, our scheme achieves 700% increase in throughput on average. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0. 
-
-<H2>P4B Anomaly: Lost Commit</H2>
-Snapshot isolation model is able to prevent the following anomalies: P0/P1/P2/P3/P4. However, snapshot isolation brings another anomaly when it performs commit. We present this new anomaly as P4B, Lost Commit. 
-
-During the commit procedure of snapshot isolation, a transaction T firstly gets its commit id c. If there are no transactions TS within T's procedure where TS updates data W that T also updates, T will then commit (W is a data set : W=x<sub>1</sub>,x<sub>2</sub>,...,x<sub>n</sub>).
-
-If another transaction T' read x after T’s commit-timestamp c (commit_id), an anomaly will happen as shown in the following table. 
-
-<IMG SRC="http://h.hiphotos.baidu.com/image/pic/item/a50f4bfbfbedab64e4a6730ff536afc378311e2c.jpg" >
-
-
-From the table, we can see that T[t] reads diffrent values: x3[ 3] and x3[t], while the right result is that T[t] should read the same value of x3, e.g., x3[ 3]. This anomaly seems like P2 (Non-repeatable). However, the two reads in P2 happened respectively before and after T[t]’s commit operation, which is diffrent from this anomaly. In this anomaly described above, the inconsistent reads happened after T[t]’s commit and the first read result is wrong (lost T[t]’s commit). We define this anomaly as P4B-Lost Commit.
-
-The anomaly P4B is because of the non-atomic commit procedure of the snapshot isolation model. Snapshot isolation and existing works do not present this anomaly, therefore the exist transaction engines based on snapshot isolation mostly have this anomaly. For example, HAcid handles commit procedure completely in terms of snapshot isolation, and does not present and consider P4B anomaly; HBaseSI caches the read result on client to ensure consistency of multiple reads. An client of HBaseSI reads the first value as the cache result, such as x = x1, then it uses x1 as the value of x in the later reads. However, according to P4B, the first read value is wrong; Percolator uses lock to block reads, which in turn prevents P4B. But it degrades the performance.
 
 <H2>The model of Domino/SUCC</H2>
 The motivation of our work is to reduce lock contention which is the fundamental cause of transaction dependency. Our primary idea is to save multiple snapshots for each data item in the data table when it is updated by new transactions. Every snapshot has two kinds of tags to support FULL-ACID properties. The first one is the “version” which indicates the available data. The second one is “status”. It is designed to show the data updated by which type of update operation. In our system, the update operations fall into two basic types:<B>Stateless-Update</B> and <B>Stateful-Update</B>. 
