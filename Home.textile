@@ -5,6 +5,7 @@ h2. News
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <B>Domino v0.1 is "released":https://github.com/domino-succ/domino!</B> (06/25/2014)
+<B>Domino is integrated into HP's new generation database "Trafodion":https://wiki.trafodion.org</B> (01/01/2015)
 <B>Domino v0.2 </B> : Some bugs are fixed! (07/25/2015)
 
 h2. Overview
