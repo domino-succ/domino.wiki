@@ -110,8 +110,8 @@ When using domino at client, we only need to include three jars, domino-client, 
 Domino/SUI has the ability to prevent anomalies of P0/P1/P2/P3/P4/A5A, which is the high level isolation for the modern databases. We prove the correctness in our paper.
 
 <H2>Evaluation</H2>
-The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
-<IMG SRC="http://g.hiphotos.baidu.com/image/pic/item/cefc1e178a82b9010c2f4df8718da9773812ef7f.jpg">
+The TPC-C results shows that Domino achieves high score under distributed environment, which is nearly the same with the performance of oracle with its dedicated disk array.
+<IMG SRC="http://">
 <P>
 
 For more evaluation results, please refer our papers.
