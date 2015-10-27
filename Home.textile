@@ -123,7 +123,6 @@ For more evaluation results, please refer our papers.
 <H2>People</H2>
 
 "Tieying Zhang (tieyingz@cs.cmu.edu)":http://www.cs.cmu.edu/~tieyingz/
-"Andy Pavlo (pavlo@cs.cmu.edu)":http://www.cs.cmu.edu/~pavlo/
 Tianqi Zheng
 Zhen Zhao
 
