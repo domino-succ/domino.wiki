@@ -5,7 +5,7 @@ h2. News
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <B>Domino v0.1 is "released":https://github.com/domino-succ/domino!</B> (06/25/2014)
-<B>Domino is integrated into HP's new generation database "Apache Trafodion":http://trafodion.incubator.apache.org/</B> (01/01/2015)
+<B>Domino (SSCC) is integrated into HP's new generation database "Apache Trafodion":http://trafodion.incubator.apache.org/</B> (01/01/2015)
 <B>Domino v0.2 </B> : Some bugs are fixed! (07/25/2015)
 
 h2. Overview
@@ -123,6 +123,7 @@ For more evaluation results, please refer our papers.
 <H2>People</H2>
 
 "Tieying Zhang (tieyingz@cs.cmu.edu)":http://www.cs.cmu.edu/~tieyingz/
+"Andy Pavlo":http://www.cs.cmu.edu/~pavlo/
 Tianqi Zheng
 Zhen Zhao
 
