@@ -17,7 +17,7 @@ Domino has the following  properties:
 # one-phase commit; 
 # lightweight rollback and assistant commit.
 
-These features make Domino support high concurrency and low delay. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0 and is currently being integrated into "trafodion":https://wiki.trafodion.org/wiki/index.php/Main_Page by HP. 
+These features make Domino support high concurrency and low delay. The TPC-C results shows that Domino achieves high score (tpmC/W=12.24) under distributed environment, which is nearly the same with the performance of Oracle with its dedicated disk array. Domino is open source under "Apache License":http://www.apache.org/licenses/LICENSE-2.0 and you can also see  "Apache Trafodion":https://wiki.trafodion.org/wiki/index.php/Main_Page. (It is called SSCC in Apache Trafodion)
 
 
 <H2>System Model</H2>
