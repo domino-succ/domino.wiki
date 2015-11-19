@@ -10,7 +10,7 @@ h2. News
 
 h2. Overview
 <P>
-Domino is a transaction engine implementing "SUI":http://pan.baidu.com/s/1eQ6Hb5S on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control for bigdata transaction processing and has the ability to prevent the anomalies of P0/P1/P2/P3/P4/A5A. 
+Domino is a transaction engine implementing "SUI":http://pan.baidu.com/s/1eQ6Hb5S on the top of HBase. SUI (State-based Update Isolation) provides distributed concurrency control (SSCC:Stareless and Stateful update Concurrency Control) for bigdata transaction processing and has the ability to prevent the anomalies of P0/P1/P2/P3/P4/P4B/A5A. Domino and SSCC has been implemented in Apache Trafodion. 
 
 Domino has the following  properties:
 # low lock contention; 
