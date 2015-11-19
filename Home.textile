@@ -126,6 +126,7 @@ For more evaluation results, please refer our papers.
 "Andy Pavlo":http://www.cs.cmu.edu/~pavlo/
 Tianqi Zheng
 Zhen Zhao
+Weimin Zhang
 
 
 Welcome you to join "Domino":https://github.com/domino-succ/domino.
